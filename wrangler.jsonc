@@ -3,5 +3,9 @@
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "routes": [
+    { "pattern": "kodomo-timer.com", "custom_domain": true },
+    { "pattern": "www.kodomo-timer.com", "custom_domain": true }
+  ]
 }
