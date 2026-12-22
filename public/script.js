@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 4) モード決定（クエリ優先 → localStorage更新）
   const initialMode = urlModeToState(q.mode);
   state.mode = initialMode;
-  localStorage.setItem(STORAGE_KEY, state.mode);
+  saveLangMode();
 
   // 6) 通常タイマー初期化
   setupUITexts();
@@ -80,9 +80,15 @@ async function loadDictionary() {
   dict = await res.json();
 }
 
+/* 言語モードの保存（2026-12-22）：Cookie・サイトデータを止めているブラウザでは localStorage がエラーになるので、止まらないように囲む */
+function saveLangMode() {
+  try { localStorage.setItem(STORAGE_KEY, state.mode); } catch (e) { /* 保存できなくても動かす */ }
+}
+
 /* 言語モード復元 */
 function restoreLangMode() {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* Cookie・サイトデータを止めているときは保存できない＝ふつう表記で続ける */ }
   if (saved === 'hiragana' || saved === 'normal') {
     state.mode = saved;
   } else {
@@ -218,7 +224,7 @@ function bindEvents() {
   // 言語トグル
   els['btn-lang-toggle'].addEventListener('click', () => {
     state.mode = state.mode === 'normal' ? 'hiragana' : 'normal';
-    localStorage.setItem(STORAGE_KEY, state.mode);
+    saveLangMode();
     setupUITexts();
     announceCurrentTotal(); // 画面再読込なしでモード適用時の読み上げ
   });
