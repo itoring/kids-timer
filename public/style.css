@@ -336,3 +336,64 @@
   color: inherit;
   margin-left: 12px;
 }
+
+/* 画面の幅に合わせてデジタル表示を縮める（2026-12-22）
+   数字の枠が 120px 固定だと、スマホでは右にはみ出し、タブレットではアナログの輪がつぶれていた。
+   パネルの幅（cqi＝パネルの幅の1%）に合わせて縮め、PC の大きな画面では今までの大きさ（120px・150px）で止める。
+   cqi が使えない古いブラウザでは下の指定が読み飛ばされ、上の今までの大きさになる。 */
+.app-main {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+}
+@media (max-width: 600px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.dial {
+  min-width: 0;
+}
+.panel {
+  min-width: 0;
+  container-type: inline-size;
+}
+.digits {
+  gap: min(8px, 1.4cqi);
+}
+.digit {
+  width: min(120px, 17cqi);
+  font-size: min(150px, 21cqi);
+  padding: min(8px, 1.2cqi) 0;
+}
+.btn-up,
+.btn-down {
+  width: min(120px, 17cqi);
+  padding-inline: 0;
+  font-size: min(20px, 4.5cqi);
+}
+.unit-label {
+  font-size: min(50px, 7cqi);
+  padding: 2px min(8px, 1cqi);
+  white-space: nowrap;
+}
+/* ひらがな（「ふん」「びょう」で5文字ぶん）は、数字と文字を少し小さく */
+:root[data-mode="hiragana"] .digit {
+  width: min(120px, 15cqi);
+  font-size: min(150px, 19cqi);
+}
+:root[data-mode="hiragana"] .btn-up,
+:root[data-mode="hiragana"] .btn-down {
+  width: min(120px, 15cqi);
+}
+:root[data-mode="hiragana"] .unit-label {
+  font-size: min(50px, 5cqi);
+}
+/* スマホで右上のボタンが「ひらが／な」と折れないように：タイトル画像のほうを縮める */
+.app-header img {
+  min-width: 0;
+  max-width: 62%;
+  height: auto;
+}
+.app-header .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

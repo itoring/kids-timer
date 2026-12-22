@@ -110,6 +110,9 @@ function t(path) {
 }
 
 function setupUITexts() {
+  // 表記をページに伝える（CSS で「ふん」「びょう」のときの文字の大きさを変える）
+  document.documentElement.dataset.mode = state.mode;
+
   // タイトル
   document.title = t('app.title');
   const h1 = document.getElementById('app-title-h1');
